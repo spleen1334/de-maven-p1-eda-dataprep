@@ -27,12 +27,21 @@ Without Make:
 ```sh
 uv venv --python 3.11 --allow-existing .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python -m jupyterlab
+.venv/bin/python -m jupyterlab --LabApp.app_settings_dir="$PWD/config/jupyterlab"
 ```
 
 uv can download the requested interpreter if it is not installed. Dependencies
 and a server are not installed globally. Setup requires network access; most
 course exercises can subsequently use only bundled local data.
+
+The [project's JupyterLab defaults](../config/jupyterlab/overrides.json) show
+completion suggestions as you type. **Tab** still requests suggestions on
+demand. Personal JupyterLab settings are not changed and take precedence over
+the project default.
+
+Setup also installs JupyterLab LSP and Python LSP Server (`pylsp`) in `.venv`
+for hover help, go-to-definition, and basic diagnostics. Use a JupyterLab server
+started with one of the commands above to load the project defaults.
 
 Open a notebook from `notebooks/` and select the kernel backed by `.venv`.
 Confirm inside the notebook:

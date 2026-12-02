@@ -10,7 +10,7 @@ setup:
 	uv pip install --python $(PYTHON) -r requirements.txt
 
 notebook:
-	$(PYTHON) -m jupyterlab
+	$(PYTHON) -m jupyterlab --LabApp.app_settings_dir="$(CURDIR)/config/jupyterlab"
 
 check:
 	$(PYTHON) -m unittest discover -s scripts -v
